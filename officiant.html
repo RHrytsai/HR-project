@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Виклик офіціанта</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 40px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      display: block;
+      width: 80%;
+      max-width: 320px;
+      margin: 15px auto;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .call { background: #4CAF50; color: white; }
+    .bill { background: #2196F3; color: white; }
+    button:hover { opacity: 0.9; }
+    #status {
+      margin-top: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Додаткові опції</h1>
+  <button class="call" onclick="sendRequest('🍽 Виклик офіціанта')">🍽 Викликати офіціанта</button>
+  <button class="bill" onclick="sendRequest('💳 Попросити рахунок')">💳 Попросити рахунок</button>
+  <p id="status"></p>
+
+  <script>
+    // ⚠️ Вставте свій токен і chat_id
+    const BOT_TOKEN = "ВАШ_TELEGRAM_BOT_TOKEN";
+    const CHAT_ID = "ВАШ_CHAT_ID"; // група або користувач
+
+    function sendRequest(action) {
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: action })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("status").innerText = "✅ Запит надіслано. Офіціант вже йде!";
+      })
+      .catch(err => {
+        document.getElementById("status").innerText = "❌ Помилка відправки. Скажіть офіціанту усно.";
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>
