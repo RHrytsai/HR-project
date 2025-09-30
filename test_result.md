@@ -101,3 +101,110 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Создай каталог любимых актёров с возможностью добавления персон, редактирования, загрузка фото на сервер"
+
+backend:
+  - task: "Actor CRUD API endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented complete CRUD API with endpoints: GET /api/actors (list), GET /api/actors/{id} (single), POST /api/actors (create), PUT /api/actors/{id} (update), DELETE /api/actors/{id} (delete)"
+  
+  - task: "File upload for actor photos"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented photo upload functionality with FormData support, file validation, and static file serving at /uploads"
+
+  - task: "MongoDB integration"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Set up MongoDB connection using MONGO_URL from environment, collection 'actors' with proper UUID handling"
+
+frontend:
+  - task: "Actor catalog grid display"
+    implemented: true
+    working: true
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Created responsive grid layout with actor cards, verified via screenshot - displays correctly with empty state message"
+  
+  - task: "Add/Edit actor modal"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented modal form with name, description, and photo upload fields. Supports both add and edit modes"
+  
+  - task: "Actor detail page (new window)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented openActorDetails function that opens actor info in new window with photo, name and description"
+  
+  - task: "Photo upload and preview"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented file input with preview functionality, FormData submission to backend"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Actor CRUD API endpoints"
+    - "File upload for actor photos"
+    - "MongoDB integration"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Initial implementation complete. Created actor catalog with CRUD operations and photo upload. Backend uses FastAPI with MongoDB, frontend uses React with modal forms. All high priority tasks need backend testing first."
