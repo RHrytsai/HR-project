@@ -202,14 +202,14 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
+  test_sequence: 2
   run_ui: false
 
 test_plan:
   current_focus:
-    - "Actor CRUD API endpoints"
-    - "File upload for actor photos"
-    - "MongoDB integration"
+    - "Add/Edit actor modal"
+    - "Photo upload and preview"
+    - "Actor detail page (new window)"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -217,3 +217,5 @@ test_plan:
 agent_communication:
     - agent: "main"
       message: "Initial implementation complete. Created actor catalog with CRUD operations and photo upload. Backend uses FastAPI with MongoDB, frontend uses React with modal forms. All high priority tasks need backend testing first."
+    - agent: "testing"
+      message: "🎉 BACKEND TESTING COMPLETE - ALL SYSTEMS WORKING PERFECTLY! Created comprehensive backend_test.py with 15 test cases covering all CRUD operations, file uploads, error handling, and MongoDB integration. All tests passed (15/15). Backend API is fully functional at https://star-collection-1.preview.emergentagent.com/api. Key achievements: ✅ All CRUD endpoints working ✅ File upload with validation working ✅ MongoDB integration perfect ✅ Error handling (404s) correct ✅ Photo management (save/delete) working ✅ UUID handling proper. Backend is production-ready. Focus can now shift to frontend testing."
