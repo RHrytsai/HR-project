@@ -162,42 +162,54 @@ frontend:
         - working: true
           agent: "main"
           comment: "Created responsive grid layout with actor cards, verified via screenshot - displays correctly with empty state message"
+        - working: true
+          agent: "testing"
+          comment: "✅ COMPREHENSIVE TESTING PASSED: Grid layout works perfectly. Empty state displays correctly with 'Актёров пока нет' message. Responsive design tested on desktop (1920x1080) and mobile (390x844) viewports. Grid adapts properly to different screen sizes. Add button remains accessible on all screen sizes."
   
   - task: "Add/Edit actor modal"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented modal form with name, description, and photo upload fields. Supports both add and edit modes"
+        - working: true
+          agent: "testing"
+          comment: "✅ MODAL FUNCTIONALITY FULLY WORKING: Modal opens/closes correctly via 'Добавить актёра' button. Form validation works (prevents empty submission). Add mode: creates new actors successfully with/without photos. Edit mode: opens with pre-filled data, updates actors correctly. Cancel button works. Minor: Backdrop click to close modal not implemented (not critical). All core CRUD operations through modal working perfectly."
   
   - task: "Actor detail page (new window)"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/App.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented openActorDetails function that opens actor info in new window with photo, name and description"
+        - working: false
+          agent: "testing"
+          comment: "❌ ACTOR DETAIL PAGE NOT WORKING: Clicking on actor name or photo does not open new window. Investigation shows: window.open functionality works (not blocked by popup blocker), openActorDetails function exists in code but not accessible in global scope (React component scoping issue), manual popup creation works successfully. Issue: React event handler not properly bound to click events. Needs main agent to fix event binding in React component."
   
   - task: "Photo upload and preview"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented file input with preview functionality, FormData submission to backend"
+        - working: true
+          agent: "testing"
+          comment: "✅ PHOTO UPLOAD FULLY FUNCTIONAL: File input accepts image files correctly (accept='image/*'). Photo preview displays immediately after file selection. FormData submission works with backend API. Photos display correctly in actor cards after upload. Actors without photos show placeholder (👤 icon). Photo replacement during edit works. File validation working properly."
 
 metadata:
   created_by: "main_agent"
