@@ -219,10 +219,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Add/Edit actor modal"
-    - "Photo upload and preview"
     - "Actor detail page (new window)"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Actor detail page (new window)"
   test_all: false
   test_priority: "high_first"
 
@@ -233,3 +232,5 @@ agent_communication:
       message: "🎉 BACKEND TESTING COMPLETE - ALL SYSTEMS WORKING PERFECTLY! Created comprehensive backend_test.py with 15 test cases covering all CRUD operations, file uploads, error handling, and MongoDB integration. All tests passed (15/15). Backend API is fully functional at https://star-collection-1.preview.emergentagent.com/api. Key achievements: ✅ All CRUD endpoints working ✅ File upload with validation working ✅ MongoDB integration perfect ✅ Error handling (404s) correct ✅ Photo management (save/delete) working ✅ UUID handling proper. Backend is production-ready. Focus can now shift to frontend testing."
     - agent: "main"
       message: "Backend testing completed successfully. User requested automatic frontend testing. Need to test all frontend functionality including modal forms, photo upload/preview, and detail page in new window. Backend API confirmed working, so frontend can be tested end-to-end."
+    - agent: "testing"
+      message: "🎯 COMPREHENSIVE FRONTEND TESTING COMPLETED! Tested all functionality with 13 comprehensive test scenarios using Playwright. RESULTS: ✅ Actor catalog grid display - WORKING (responsive, empty state, proper layout) ✅ Add/Edit actor modal - WORKING (form validation, CRUD operations, photo handling) ✅ Photo upload and preview - WORKING (file input, preview, FormData submission) ❌ Actor detail page (new window) - NOT WORKING (React event handler binding issue, openActorDetails function not accessible in global scope). CRITICAL ISSUE: Actor name/photo clicks don't open detail window due to React component scoping. Manual popup creation works, so window.open is functional. Main agent needs to fix React event binding for openActorDetails function."
