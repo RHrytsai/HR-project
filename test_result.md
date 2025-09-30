@@ -223,8 +223,7 @@ metadata:
 test_plan:
   current_focus:
     - "Actor detail page (new window)"
-  stuck_tasks:
-    - "Actor detail page (new window)"
+  stuck_tasks: []
   test_all: false
   test_priority: "high_first"
 
