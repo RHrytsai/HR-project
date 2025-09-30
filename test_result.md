@@ -107,39 +107,48 @@ user_problem_statement: "Создай каталог любимых актёро
 backend:
   - task: "Actor CRUD API endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented complete CRUD API with endpoints: GET /api/actors (list), GET /api/actors/{id} (single), POST /api/actors (create), PUT /api/actors/{id} (update), DELETE /api/actors/{id} (delete)"
+        - working: true
+          agent: "testing"
+          comment: "✅ COMPREHENSIVE TESTING PASSED: All CRUD operations working perfectly. Tested GET /api/actors (empty list), POST /api/actors (with/without photos), GET /api/actors/{id}, PUT /api/actors/{id} (with/without photos), DELETE /api/actors/{id}. All endpoints return correct responses, handle errors properly (404s), and validate data correctly. Created backend_test.py with 15/15 tests passing."
   
   - task: "File upload for actor photos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented photo upload functionality with FormData support, file validation, and static file serving at /uploads"
+        - working: true
+          agent: "testing"
+          comment: "✅ FILE UPLOAD FULLY FUNCTIONAL: Photo upload works perfectly with FormData. Validates image types correctly (rejects non-images with 400 error). Files saved to /uploads directory with proper naming (actor_id + extension). Photo URLs generated correctly (/uploads/filename). Old photos properly deleted on update/delete. Static file serving at /uploads working. Tested with JPG images successfully."
 
   - task: "MongoDB integration"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Set up MongoDB connection using MONGO_URL from environment, collection 'actors' with proper UUID handling"
+        - working: true
+          agent: "testing"
+          comment: "✅ MONGODB INTEGRATION PERFECT: Database connection successful using MONGO_URL from environment. Collection 'actors' accessible and functional. UUID handling working correctly (no ObjectID issues). Data persistence verified - actors created, updated, and deleted properly. Connection tested directly with ping command. All CRUD operations interact with MongoDB correctly."
 
 frontend:
   - task: "Actor catalog grid display"
